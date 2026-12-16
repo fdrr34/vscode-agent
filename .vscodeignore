@@ -1,0 +1,10 @@
+.vscode/**
+src/**
+webview-ui/**
+node_modules/**
+*.ts
+*.map
+tsconfig.json
+esbuild.config.mjs
+.gitignore
+*.vsix

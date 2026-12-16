@@ -1,0 +1,4 @@
+# Project Agent Guidelines
+- Follow Clean Architecture.
+- Use strict TypeScript with `import type`.
+- Prefer native `fetch`.

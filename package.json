@@ -1,0 +1,181 @@
+{
+  "name": "forge-code-agent",
+  "displayName": "Forge Code Agent (AI Coding Agent)",
+  "description": "Minimal Dark-Navy VS Code AI coding agent with In-Chat Model Switcher, Hybrid Codebase RAG Indexing, OpenAI-compatible & Ollama support, Mid-Chat Compaction, Graphify (graphify-out/graph.json), Rules & Skills, Sequential Queue, Live Annotations, Plan/Act modes, Shadow Git Checkpoints, MCP, and Persian/RTL + English/LTR UI.",
+  "version": "1.3.0",
+  "publisher": "forge-dev",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Chat",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "coding-agent",
+    "ollama",
+    "openai",
+    "mcp",
+    "graphify",
+    "skills",
+    "rules",
+    "compaction",
+    "persian",
+    "rtl",
+    "rag",
+    "codebase-index",
+    "dark-navy"
+  ],
+  "activationEvents": [
+    "onView:forgeAgent.chatView",
+    "onCommand:forgeAgent.openChat",
+    "onCommand:forgeAgent.newSession",
+    "onCommand:forgeAgent.sendSelection",
+    "onCommand:forgeAgent.compactContext",
+    "onCommand:forgeAgent.indexCodebase"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "forgeAgent",
+          "title": "Forge Code Agent",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "forgeAgent": [
+        {
+          "type": "webview",
+          "id": "forgeAgent.chatView",
+          "name": "Forge Agent"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "forgeAgent.openChat",
+        "title": "Forge Agent: Open Chat",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "forgeAgent.newSession",
+        "title": "Forge Agent: New Session",
+        "icon": "$(add)"
+      },
+      {
+        "command": "forgeAgent.sendSelection",
+        "title": "Forge Agent: Send Selection to Agent"
+      },
+      {
+        "command": "forgeAgent.toggleMode",
+        "title": "Forge Agent: Toggle Plan / Act Mode"
+      },
+      {
+        "command": "forgeAgent.compactContext",
+        "title": "Forge Agent: Compact Conversation Context"
+      },
+      {
+        "command": "forgeAgent.indexCodebase",
+        "title": "Forge Agent: Index Codebase (RAG)",
+        "icon": "$(database)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "forgeAgent.sendSelection",
+          "when": "editorHasSelection",
+          "group": "navigation@100"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "forgeAgent.newSession",
+          "when": "view == forgeAgent.chatView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "forgeAgent.openChat",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l"
+      },
+      {
+        "command": "forgeAgent.sendSelection",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l",
+        "when": "editorTextFocus && editorHasSelection"
+      }
+    ],
+    "configuration": {
+      "title": "Forge Code Agent",
+      "properties": {
+        "forgeAgent.defaultLanguage": {
+          "type": "string",
+          "enum": [
+            "fa",
+            "en"
+          ],
+          "default": "fa",
+          "description": "Default UI language (Persian RTL or English LTR)."
+        },
+        "forgeAgent.graphifyPath": {
+          "type": "string",
+          "default": "graphify-out/graph.json",
+          "description": "Workspace-relative path to Graphify knowledge graph JSON."
+        },
+        "forgeAgent.compactionThreshold": {
+          "type": "number",
+          "default": 0.75,
+          "minimum": 0.4,
+          "maximum": 0.95,
+          "description": "Auto-compaction threshold ratio."
+        },
+        "forgeAgent.maxAgentSteps": {
+          "type": "number",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 100,
+          "description": "Max autonomous steps per prompt."
+        },
+        "forgeAgent.commandTimeoutMs": {
+          "type": "number",
+          "default": 120000,
+          "description": "Terminal command timeout in ms."
+        },
+        "forgeAgent.autoDiagnosticsAfterEdit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Inspect VS Code diagnostics automatically after edits."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "install:all": "npm install && npm --prefix webview-ui install",
+    "build:ext": "node esbuild.config.mjs --production",
+    "build:webview": "npm --prefix webview-ui run build",
+    "build": "npm run build:ext && npm run build:webview",
+    "watch:ext": "node esbuild.config.mjs --watch",
+    "watch:webview": "npm --prefix webview-ui run build -- --watch",
+    "typecheck": "tsc --noEmit && npm --prefix webview-ui run typecheck",
+    "package": "npm run build && npx @vscode/vsce package --no-dependencies",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.93.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}
