@@ -1,28 +1,87 @@
-# Forge Code Agent (v1.2.0) — ایجنت کدنویسی حرفه‌ای Dark Navy برای VS Code
+# Forge Code Agent
 
-اکستنشن فول‌فیچر، مینیمال و مدرن **Visual Studio Code** با طراحی اختصاصی **Dark Navy** و معماری **Clean Architecture**:
+Forge Code Agent is a professional, minimal, and modern AI coding assistant for Visual Studio Code, featuring a sophisticated **Dark Navy** design and a powerful **Hybrid RAG** engine. It is designed to bridge the gap between simple chat interfaces and autonomous coding agents.
 
-## قابلیت‌های کلیدی نسخه 1.2.0
-- **طراحی مینیمال مدرن Dark Navy:** پالت سرمه‌ای عمیق (`#070C18` / `#0D1526`)، کارت‌های شیشه‌ای مات، تایپوگرافی فارسی (`Vazirmatn` / `IRANSans`) با چیدمان دو‌سویه RTL/LTR و ایزوله‌سازی خودکار LTR برای کدها.
-- **تغییر سریع مدل داخل چت (In-Chat Model Switcher):** منوی کشویی مستقیم در نوار پایین چت برای تغییر فوری پروفایل فعال (OpenAI-Compatible یا Ollama) و انتخاب یک‌کلیکی مدل‌های نصب‌شده Ollama بدون ترک صفحه چت.
-- **ایندکس کدبیس و موتور Hybrid RAG (`RagIndexService`):**
-  - ایندکس افزایشی (Incremental SHA-256) ذخیره شده در فضای ایزوله VS Code (بدون شلوغ کردن ریپو)
-  - تکه‌بندی هوشمند کد (Code-Boundary Chunking) با استخراج نام کلاس‌ها و توابع
-  - موتور بازیابی **Code-Aware BM25** (آماده کار بدون نیاز به تنظیمات) + پشتیبانی از **Hybrid Vector Embeddings** (Ollama `/api/embed` مثل `nomic-embed-text` یا OpenAI-Compatible `/v1/embeddings`) با ترکیب **Reciprocal Rank Fusion (RRF)**
-  - دکمه **Auto-RAG** در چت، منشن **`@codebase`**، دستور **`/index`**، ابزار **`rag_search`** و نمایش فایل‌های بازیابی‌شده زیر هر پیام
-- **Compaction وسط چت:** دکمه `Compact` در هدر، دستور `/compact [تمرکز]` و فشرده‌سازی خودکار هنگام پر شدن کانتکست (مبتنی بر LLM + Fallback محلی).
-- **ادغام با Graphify (`graphify-out/graph.json`):** خواندن خودکار گراف و `GRAPH_REPORT.md`، ابزارهای `graphify_overview` و `graphify_query` و منشن `@graph`.
-- **موتور Rules & Skills:** پنل گرافیکی افزودن/ویرایش/فعال‌سازی قوانین (`.agent/rules/*.md` و Global) و مهارت‌ها (`.agent/skills/<slug>/SKILL.md` و Global)، دستور `/<skill-slug>` و ابزار `load_skill`.
-- **صف اجرای متوالی (FIFO Queue) + اصلاح زنده (Live Annotations):** ارسال پشت‌سرهم پیام‌ها و تزریق یادداشت اصلاحی وسط اجرا (`گام بعد` یا `تغییر مسیر فوری`).
-- **حالت‌های Plan/Act، Shadow Git Checkpoints، Diff بومی VS Code و MCP (Stdio & HTTP).**
+## 🚀 Key Features
+
+### 🧠 Intelligence & Context
+- **Hybrid RAG Engine (`RagIndexService`):** 
+  - Combines **Code-Aware BM25** with **Vector Embeddings** (supports OpenAI-compatible and Ollama/nomic-embed-text).
+  - Intelligent code-boundary chunking (class/function aware).
+  - Incremental indexing using SHA-256 to keep your workspace clean.
+  - Use `@codebase` or `/index` to trigger deep codebase searches.
+- **Graphify Integration:** Seamlessly interacts with your project's knowledge graph (`graphify-out/graph.json`). Use `@graph` to query structural relationships.
+- **Rules & Skills System:** Extend the agent's capabilities by adding custom `.md` rules or specialized skills in the `.agent/` directory.
+- **Mid-Chat Compaction:** Prevents context overflow by intelligently summarizing conversation history using LLM-driven compaction.
+
+### 🛠️ Developer Experience
+- **Plan/Act Modes:** Switch between "Plan" (reasoning/architecting) and "Act" (executing/editing) modes.
+- **In-Chat Model Switcher:** Change your LLM provider (OpenAI vs. Ollama) instantly via a dropdown inside the chat window.
+- **Live Annotations:** Correct the agent mid-execution with real-time feedback (e.g., "Wait, use this library instead").
+- **Shadow Git Checkpoints:** Automatically creates safe points before major edits.
+- **MCP Support:** Connect to Model Context Protocol (Stdio & HTTP) for expanded tool access.
+
+### 🎨 UI/UX
+- **Dark Navy Aesthetic:** A premium, high-contrast, minimal interface designed for deep focus.
+- **Dual-Language Support:** Native support for **Persian (RTL)** and **English (LTR)** with automatic layout switching.
 
 ---
 
-## نصب و اضافه کردن به VS Code
+## 📦 Installation
 
-```bash
-npm run install:all
-npm run package
-code --install-extension forge-code-agent-1.2.0.vsix
-```
-(یا از تب Extensions در VS Code -> آیکون `...` -> **Install from VSIX...** فایل `.vsix` را نصب کنید.)
+### From Source
+1. Clone the repository.
+2. Run the installation script:
+   ```bash
+   npm run install:all
+   ```
+3. Build the extension:
+   ```bash
+   npm run build
+   ```
+4. Install the generated `.vsix` file in VS Code:
+   ```bash
+   code --install-extension forge-code-agent-1.3.0.vsix
+   ```
+
+### From VSIX
+If you have the `.vsix` file:
+1. Open VS Code.
+2. Go to the **Extensions** view.
+3. Click the `...` (More Actions) menu.
+4. Select **Install from VSIX...** and choose the file.
+
+---
+
+## 📖 Quick Start Guide
+
+### 1. Indexing your Codebase
+Before asking complex questions, index your project:
+- Type `/index` in the chat.
+- Or click the **Database icon** in the Forge Agent view.
+
+### 2. Using the Agent
+- **Ask a question:** "How does the authentication flow work?"
+- **Request a change:** "Refactor the `UserService` to use the new repository pattern."
+- **Use @mentions:** 
+  - `@codebase`: Search the entire indexed project.
+  - `@graph`: Query the structural graph of your code.
+
+### 3. Customizing Behavior
+- **Rules:** Create `.agent/rules/my-rule.md` to enforce coding standards.
+- **Skills:** Create a skill in `.agent/skills/` to give the agent new "tools" it can call.
+
+---
+
+## 🛠️ Configuration
+
+You can fine-tune the agent via VS Code Settings (`Ctrl+,`):
+- `forgeAgent.defaultLanguage`: Set to `fa` (Persian) or `en` (English).
+- `forgeAgent.compactionThreshold`: Adjust when the agent should summarize history.
+- `forgeAgent.maxAgentSteps`: Limit the number of autonomous steps per request.
+
+---
+
+## 📖 راهنمای استفاده (فارسی)
+
+[برای مشاهده راهنمای فارسی، فایل USAGE_FA.md را باز کنید]
